@@ -51,6 +51,8 @@ class Display
     public const DISPLAY_TYPE_PRODUCTION = 'production';
     public const DISPLAY_TYPE_CONFERENCE = 'conference';
     public const DISPLAY_TYPE_TRACKING = 'tracking';
+    /** Picking (separação) of pending marketplace shipments, before the packing conference. */
+    public const DISPLAY_TYPE_PICKING = 'picking';
 
     private const LEGACY_DISPLAY_TYPES = [
         'products' => self::DISPLAY_TYPE_PRODUCTION,
