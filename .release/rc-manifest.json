@@ -1,0 +1,15 @@
+{
+  "version": "1.0.5",
+  "rc": 1,
+  "branch": "rc/1.0.5-rc.1",
+  "baseMaster": "c60e9d951b188639d9d787b6154e308fd9949269",
+  "baseTag": "v1.0.4",
+  "tasks": [
+    18
+  ],
+  "taskRepository": "ControleOnline/api-platform-queue",
+  "frozen": true,
+  "repositories": {
+    "ControleOnline/api-platform-queue": "8d95e8e679bff25831af777010e335baac915aa3"
+  }
+}
