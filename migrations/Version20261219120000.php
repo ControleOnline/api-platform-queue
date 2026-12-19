@@ -58,11 +58,12 @@ final class Version20261219120000 extends TenantAwareMigration
         if ($inventoryExists > 0) {
             $this->addSql(<<<'SQL'
                 INSERT INTO display_inventory_integration (company_id, display_id, inventory_id, integration_key, enabled)
-                SELECT people_id, NULL, id, '',
-                       CASE WHEN LOWER(TRIM(type)) = 'fulfillment'
-                              OR inventory REGEXP '(^|[^a-zA-Z])full([^a-zA-Z]|$)'
+                SELECT i.people_id, NULL, i.id, '',
+                       CASE WHEN LOWER(TRIM(i.type)) = 'fulfillment'
+                              OR i.inventory REGEXP '(^|[^a-zA-Z])full([^a-zA-Z]|$)'
                             THEN 0 ELSE 1 END
-                  FROM inventory
+                  FROM inventory i
+                  JOIN people p ON p.id = i.people_id
                 SQL);
         }
     }
