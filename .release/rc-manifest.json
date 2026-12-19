@@ -1,18 +1,18 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "rc": 1,
-  "branch": "rc/1.0.7-rc.1",
-  "baseMaster": "5343be57129dc3263711a4100b9bb4bbd35f3f11",
-  "baseTag": "v1.0.6",
+  "branch": "rc/1.0.8-rc.1",
+  "baseMaster": "4ed2288b0d96ebfd18bca1211a658a2adc714a70",
+  "baseTag": "v1.0.7",
   "tasks": [
     24
   ],
   "taskRepository": "ControleOnline/api-platform-queue",
   "frozen": true,
   "repositories": {
-    "ControleOnline/api-platform-queue": "5343be57129dc3263711a4100b9bb4bbd35f3f11"
+    "ControleOnline/api-platform-queue": "5a28b2c3ad6c9c42116a92406e54a6a265376607"
   },
   "validation": {
-    "rc1": "Republish only: Packagist v1.0.6 metadata points to bd668e5 (v1.0.5 merge, missing DisplayRoutingService) although GitHub tag v1.0.6 is 5343be5; production api-community deploy 2026-12-19 failed autowire and MCP returned 500. No code change from master 5343be5."
+    "rc1": "Migracao matriz seed ignora deposito orfao (#24), reparadora idempotente. PR #31 dev."
   }
 }
