@@ -48,7 +48,7 @@ class DisplayInventoryIntegrationSecurityTest extends TestCase
 
     public function testSecurityFilterDelegatesToCompanyCheck(): void
     {
-        $queryBuilder = $this->createMock(QueryBuilder::class);
+        $queryBuilder = $this->createStub(QueryBuilder::class);
         $peopleService = $this->createMock(PeopleService::class);
         $peopleService->expects(self::once())
             ->method('checkCompany')
@@ -60,7 +60,7 @@ class DisplayInventoryIntegrationSecurityTest extends TestCase
 
     public function testUserOfCompanyAOnlySeesCompanyARows(): void
     {
-        $companyA = $this->createMock(People::class);
+        $companyA = $this->createStub(People::class);
         $companyA->method('getId')->willReturn(10);
 
         $queryBuilder = $this->createMock(QueryBuilder::class);

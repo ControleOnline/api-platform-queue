@@ -1,0 +1,46 @@
+name: PHP tests
+
+# Runs the module's standalone PHPUnit tests in CI (app-community#2084 QA gate).
+# The module ships no vendor; the harness installs the minimum dependencies the
+# covered tests load (people module for PeopleService/People, API Platform
+# metadata, Doctrine QueryBuilder, Symfony request/serializer/security).
+# tests/bootstrap.php expects the api-community monorepo layout, so CI
+# bootstraps straight from the local vendor/autoload.php.
+
+on:
+  push:
+    branches: [dev, staging, master, 'task-*']
+  pull_request:
+    branches: [dev, staging, master]
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+
+      - name: Install test harness dependencies
+        run: |
+          composer require --dev --no-interaction --no-progress -W \
+            phpunit/phpunit:^12.1 \
+            controleonline/people:dev-master \
+            api-platform/core:^4 \
+            doctrine/orm:^3 \
+            symfony/http-foundation \
+            symfony/serializer \
+            symfony/security-core
+
+      - name: DisplayInventoryIntegration security (company isolation)
+        run: vendor/bin/phpunit --bootstrap vendor/autoload.php --no-configuration --testdox tests/Service/DisplayInventoryIntegrationSecurityTest.php
+
+      - name: Display routing rules
+        run: vendor/bin/phpunit --bootstrap vendor/autoload.php --no-configuration --testdox tests/Service/DisplayRoutingRulesTest.php
