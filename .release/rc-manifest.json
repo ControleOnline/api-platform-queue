@@ -1,18 +1,19 @@
 {
-  "version": "1.0.8",
+  "version": "1.0.9",
   "rc": 1,
-  "branch": "rc/1.0.8-rc.1",
-  "baseMaster": "4ed2288b0d96ebfd18bca1211a658a2adc714a70",
-  "baseTag": "v1.0.7",
+  "branch": "rc/1.0.9-rc.1",
+  "baseMaster": "6a5c1b27d134de9b97bed17ad18713f504b0a750",
+  "baseTag": "v1.0.8",
   "tasks": [
     24
   ],
   "taskRepository": "ControleOnline/api-platform-queue",
   "frozen": true,
   "repositories": {
-    "ControleOnline/api-platform-queue": "5a28b2c3ad6c9c42116a92406e54a6a265376607"
+    "ControleOnline/api-platform-queue": "514def32d4ba63d8a9f7c506f8662503594c6430"
   },
+  "sourceCommits": ["c4ae392", "f18432c", "5e56028"],
   "validation": {
-    "rc1": "Migracao matriz seed ignora deposito orfao (#24), reparadora idempotente. PR #31 dev."
+    "rc1": "Security fix #24 (app-community#2084): DisplayInventoryIntegration read-only + company securityFilter; PHP tests CI. PRs #34/#35 dev. QA+Security accepted."
   }
 }
